@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>استمارة التسجيل | الأكاديمية العالمية لعلوم التدريب والإدارة</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#eef2f8;color:#14213d;font-family:"Noto Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;font-size:16px;line-height:1.6;min-height:100vh;overflow-x:hidden}
+.hero{background:#0b1f4d;color:#fff;text-align:center;padding:28px 16px 64px}
+.hero img{height:64px;width:auto;display:block;margin:0 auto 12px}
+.hero h1{font-size:1.6rem}
+.hero p{font-size:.9rem;font-weight:300;opacity:.9}
+.card{background:#fff;border-radius:18px;box-shadow:0 6px 24px rgba(11,31,77,.12);max-width:560px;margin:-40px auto 32px;padding:22px 18px}
+.field{margin-bottom:18px}
+label.t,.legend{display:block;font-weight:600;margin-bottom:6px;font-size:1rem}
+.req{color:#c62828}
+input[type=text],input[type=tel],input[type=email],select{width:100%;min-height:50px;font:inherit;font-size:16px;padding:10px 14px;border:1.5px solid #c5cfe0;border-radius:12px;background:#fff;color:#14213d}
+input:focus,select:focus{outline:none;border-color:#0b1f4d;box-shadow:0 0 0 3px rgba(11,31,77,.15)}
+.ltr{direction:ltr;text-align:left}
+.hint{font-size:.85rem;color:#5b6b88;margin-top:4px}
+.err{color:#c62828;font-size:.82rem;margin-top:4px;display:none}
+.field.bad .err{display:block}
+.field.bad input,.field.bad select{border-color:#c62828}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cards label.opt{position:relative;display:block}
+.cards input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
+.cards span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:54px;padding:8px;border:1.5px solid #c5cfe0;border-radius:12px;font-weight:600}
+.cards input:checked+span{background:#0b1f4d;color:#fff;border-color:#0b1f4d}
+.cards input:focus-visible+span{box-shadow:0 0 0 3px rgba(11,31,77,.3)}
+.cards label.opt.wide{grid-column:1/-1}
+.field.bad .cards span{border-color:#c62828}
+button.go{width:100%;min-height:54px;border:0;border-radius:12px;background:#0b1f4d;color:#fff;font:inherit;font-size:1.1rem;font-weight:700;cursor:pointer}
+button.go:disabled{opacity:.6;cursor:wait}
+.neterr{color:#c62828;font-size:.9rem;margin-bottom:10px;display:none;text-align:center}
+.hp{position:absolute;opacity:0;height:0;width:0;overflow:hidden;pointer-events:none}
+#thanks{display:none;position:fixed;inset:0;background:linear-gradient(160deg,#0b1f4d,#16356f);color:#fff;text-align:center;overflow:auto;z-index:10}
+#thanks .inner{padding:24px 20px;max-width:440px;margin:0 auto}
+#thanks img{height:64px;width:auto;margin-bottom:14px}
+#thanks h2{font-size:1.6rem;margin-bottom:10px}
+#thanks p{font-weight:300;margin-bottom:20px}
+a.wa{display:flex;align-items:center;justify-content:center;min-height:56px;background:#25a244;color:#fff;border-radius:14px;text-decoration:none;font-weight:700;font-size:1.1rem}
+.url{direction:ltr;font-size:.85rem;opacity:.85;margin-top:10px;word-break:break-all}
+</style>
+</head>
+<body>
+<div id="page">
+<header class="hero">
+  <img src="logo.png" alt="شعار الأكاديمية العالمية لعلوم التدريب والإدارة">
+  <h1>استمارة التسجيل</h1>
+  <p>الأكاديمية العالمية لعلوم التدريب والإدارة</p>
+</header>
+<main class="card">
+<form id="f" novalidate autocomplete="on">
+  <div class="field" data-f="name_ar"><label class="t" for="name_ar">الاسم باللغة العربية <span class="req">*</span></label>
+    <input type="text" id="name_ar" name="name_ar" autocomplete="name"><div class="err">من فضلك اكتب الاسم باللغة العربية</div></div>
+  <div class="field" data-f="name_en"><label class="t" for="name_en">الاسم باللغة الإنجليزية <span class="req">*</span></label>
+    <input type="text" id="name_en" name="name_en" class="ltr" dir="ltr"><div class="err">من فضلك اكتب الاسم باللغة الإنجليزية</div></div>
+  <div class="field" data-f="phone"><label class="t" for="phone">رقم الهاتف المفعل على واتساب <span class="req">*</span></label>
+    <input type="tel" id="phone" name="phone" class="ltr" dir="ltr" inputmode="numeric" autocomplete="tel">
+    <div class="hint">اكتب الرقم مع رمز الدولة، مثال 966501234567</div><div class="err">اكتب الرقم أرقامًا فقط مع رمز الدولة (من 8 إلى 15 رقمًا)</div></div>
+  <div class="field" data-f="degree"><span class="legend">الدرجة المناسبة لحضرتك <span class="req">*</span></span>
+    <div class="cards" role="radiogroup">
+      <label class="opt"><input type="radio" name="degree" value="دبلوم"><span>دبلوم</span></label>
+      <label class="opt"><input type="radio" name="degree" value="بكالوريوس"><span>بكالوريوس</span></label>
+      <label class="opt"><input type="radio" name="degree" value="ماجستير"><span>ماجستير</span></label>
+      <label class="opt"><input type="radio" name="degree" value="دكتوراه"><span>دكتوراه</span></label>
+      <label class="opt wide"><input type="radio" name="degree" value="محاضرة مجانية"><span>محاضرة مجانية</span></label>
+    </div><div class="err">من فضلك اختر الدرجة المناسبة</div></div>
+  <div class="field" data-f="referrer"><label class="t" for="referrer">رقم شخص رشحك لنا (اختياري)</label>
+    <input type="tel" id="referrer" name="referrer" class="ltr" dir="ltr" inputmode="numeric">
+    <div class="err">اكتب الرقم أرقامًا فقط مع رمز الدولة</div></div>
+  <div class="field" data-f="email"><label class="t" for="email">البريد الإلكتروني <span class="req">*</span></label>
+    <input type="email" id="email" name="email" class="ltr" dir="ltr" autocomplete="email"><div class="err">من فضلك اكتب بريدًا إلكترونيًا صحيحًا</div></div>
+  <div class="field" data-f="country"><label class="t" for="country">الدولة <span class="req">*</span></label>
+    <input type="text" id="country" name="country" autocomplete="country-name"><div class="err">من فضلك اكتب الدولة</div></div>
+  <div class="field" data-f="nationality"><label class="t" for="nationality">الجنسية <span class="req">*</span></label>
+    <input type="text" id="nationality" name="nationality"><div class="err">من فضلك اكتب الجنسية</div></div>
+  <div class="field" data-f="source"><label class="t" for="source">من فين عرفت عننا؟ (اختياري)</label>
+    <select id="source" name="source">
+      <option value="">اختر</option><option>واتساب</option><option>تيليجرام</option><option>تويتر</option><option>سناب شات</option><option>من خلال أحد أعضاء الأكاديمية</option><option>imo</option>
+    </select></div>
+  <div class="hp" aria-hidden="true"><label>لا تملأ هذا الحقل<input type="text" name="website" id="website" tabindex="-1" autocomplete="off"></label></div>
+  <div class="neterr" id="neterr" role="alert">تعذر الإرسال. تأكد من اتصالك بالإنترنت وحاول مرة أخرى.</div>
+  <button type="submit" class="go" id="btn">تسجيل</button>
+</form>
+</main>
+</div>
+
+<section id="thanks" aria-live="polite">
+  <div class="inner" id="thanksInner">
+    <img src="logo.png" alt="شعار الأكاديمية">
+    <h2>تم التسجيل بنجاح ✅</h2>
+    <p>شكرًا لتسجيلك معنا. فريق الأكاديمية العالمية لعلوم التدريب والإدارة هيتواصل معاك على واتساب في أقرب وقت.</p>
+    <a class="wa" id="waBtn" href="https://wa.me/201101040787" target="_blank" rel="noopener">تواصل معنا على واتساب</a>
+    <div class="url">https://wa.me/201101040787</div>
+  </div>
+</section>
+
+<script>
+/* ============ CONFIG: عدّل هنا فقط ============ */
+var CONFIG = {
+  FORM_ID: "1FAIpQLSdt0zBI-KezmDafM3pbAUd6npoO8ncTBC92o2LWJLWAgxf1PA",             // الجزء بعد /d/e/ في رابط viewform
+  WHATSAPP: "201101040787",            // بصيغة دولية بدون +
+  ENTRIES: {
+    name_ar:     "entry.1268775956",    // 1 الاسم بالعربي
+    name_en:     "entry.562123851",    // 2 الاسم بالإنجليزي
+    phone:       "entry.1144357274",    // 3 رقم واتساب
+    degree:      "entry.2078071048",    // 4 الدرجة
+    referrer:    "entry.242765477",    // 5 رقم المُرشِّح
+    email:       "entry.115386090",    // 6 البريد
+    country:     "entry.204785354",    // 7 الدولة
+    nationality: "entry.1502015562",    // 8 الجنسية
+    source:      "entry.1092610276"     // 9 من فين عرفت عننا
+  }
+};
+/* ============================================== */
+(function(){
+  var f=document.getElementById('f'),btn=document.getElementById('btn'),neterr=document.getElementById('neterr');
+  var toEn=function(s){return s.replace(/[\u0660-\u0669]/g,function(d){return d.charCodeAt(0)-1632}).replace(/[\u06F0-\u06F9]/g,function(d){return d.charCodeAt(0)-1776})};
+  var val=function(n){var e=f.elements[n];return e?e.value.trim():''};
+  var digits=function(s){return toEn(s).replace(/[\s\-+()]/g,'')};
+  var okPhone=function(s){return /^\d{8,15}$/.test(digits(s))};
+  var okEmail=function(s){return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s)};
+  function mark(name,bad){var el=f.querySelector('[data-f="'+name+'"]');if(el)el.classList.toggle('bad',bad);return bad}
+  function validate(){
+    var bad=[];
+    if(mark('name_ar',!val('name_ar')))bad.push('name_ar');
+    if(mark('name_en',!val('name_en')))bad.push('name_en');
+    if(mark('phone',!okPhone(val('phone'))))bad.push('phone');
+    if(mark('degree',!f.querySelector('input[name=degree]:checked')))bad.push('degree');
+    if(mark('referrer',val('referrer')!==''&&!okPhone(val('referrer'))))bad.push('referrer');
+    if(mark('email',!okEmail(val('email'))))bad.push('email');
+    if(mark('country',!val('country')))bad.push('country');
+    if(mark('nationality',!val('nationality')))bad.push('nationality');
+    return bad;
+  }
+  f.addEventListener('input',function(e){var w=e.target.closest('.field');if(w)w.classList.remove('bad')});
+  f.addEventListener('change',function(e){var w=e.target.closest('.field');if(w)w.classList.remove('bad')});
+
+  function showThanks(){
+    document.getElementById('page').style.display='none';
+    document.getElementById('thanks').style.display='block';
+    document.getElementById('waBtn').href='https://wa.me/'+CONFIG.WHATSAPP;
+    window.scrollTo(0,0);
+    try{ if(window.goatcounter&&goatcounter.count) goatcounter.count({event:true,path:'form-submitted'}); }catch(e){}
+    placeInView();
+  }
+
+  f.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    neterr.style.display='none';
+    if(val('website')){showThanks();return;} /* honeypot: بوت */
+    var bad=validate();
+    if(bad.length){var el=f.querySelector('[data-f="'+bad[0]+'"]');if(el)el.scrollIntoView({behavior:'smooth',block:'center'});return}
+    if(/YOUR_FORM_ID/.test(CONFIG.FORM_ID)){
+      neterr.textContent='الاستمارة غير مربوطة بعد. أكمل إعدادات CONFIG.';neterr.style.display='block';return;
+    }
+    btn.disabled=true;var old=btn.textContent;btn.textContent='جاري الإرسال...';
+    var E=CONFIG.ENTRIES,body=new URLSearchParams();
+    body.append(E.name_ar,val('name_ar'));
+    body.append(E.name_en,val('name_en'));
+    body.append(E.phone,digits(val('phone')));
+    body.append(E.degree,f.querySelector('input[name=degree]:checked').value);
+    if(val('referrer'))body.append(E.referrer,digits(val('referrer')));
+    body.append(E.email,val('email'));
+    body.append(E.country,val('country'));
+    body.append(E.nationality,val('nationality'));
+    if(val('source'))body.append(E.source,val('source'));
+    fetch('https://docs.google.com/forms/d/e/'+CONFIG.FORM_ID+'/formResponse',{
+      method:'POST',mode:'no-cors',
+      headers:{'Content-Type':'application/x-www-form-urlencoded'},
+      body:body.toString()
+    }).then(function(){showThanks()}).catch(function(){
+      neterr.textContent='تعذر الإرسال. تأكد من اتصالك بالإنترنت وحاول مرة أخرى.';
+      neterr.style.display='block';btn.disabled=false;btn.textContent=old;
+    });
+  });
+
+  /* داخل iframe طويل: ضع المحتوى عند أعلى الجزء الظاهر فعلاً */
+  var inner=document.getElementById('thanksInner'),thanks=document.getElementById('thanks'),visTop=0;
+  function placeInView(){
+    if(thanks.style.display!=='block')return;
+    inner.style.paddingTop=(24+visTop)+'px';
+  }
+  if(window.self!==window.top && 'IntersectionObserver' in window){
+    var probe=document.createElement('div');
+    probe.style.cssText='position:absolute;top:0;left:0;width:1px;height:100%;pointer-events:none;visibility:hidden';
+    document.body.appendChild(probe);
+    var io=new IntersectionObserver(function(es){
+      var e=es[es.length-1];
+      visTop=e.isIntersecting?Math.max(0,e.intersectionRect.top-e.boundingClientRect.top):0;
+      /* ثبّت منطقة الشكر على الجزء الظاهر */
+      thanks.style.position='absolute';thanks.style.top='0';thanks.style.bottom='0';
+      placeInView();
+    },{threshold:buildThresholds()});
+    io.observe(probe);
+  }
+  function buildThresholds(){var t=[];for(var i=0;i<=100;i++)t.push(i/100);return t}
+})();
+</script>
+<!-- GoatCounter -->
+<script data-goatcounter="https://iatms-eg.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
